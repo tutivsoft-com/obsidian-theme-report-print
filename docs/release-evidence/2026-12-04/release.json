@@ -1,0 +1,14 @@
+{
+  "name": "Report Print",
+  "version": "3.6.2",
+  "repository": "tutivsoft-com/obsidian-theme-report-print",
+  "checks": "python -B -m unittest discover -s tests -v",
+  "result": "Passed",
+  "asset_sha256": {
+    "manifest.json": "7eb3bfb2e0b1e3f9bf9441f0bb09daf2755a2bacc7382402fda2bf7600c77178",
+    "theme.css": "224eac0dda30218942bcd7fdd430018b586859713558fd46954c950fedafb104"
+  },
+  "checked_at": "2026-12-04T17:26:37.570175+00:00",
+  "community": "Publication pending",
+  "acceptance_scope": "Local stylesheet and source tests. Existing dated desktop evidence is retained. No new physical mobile or e-ink check."
+}
