@@ -5,10 +5,64 @@
   "checks": "python -B -m unittest discover -s tests -v",
   "result": "Passed",
   "asset_sha256": {
-    "manifest.json": "7eb3bfb2e0b1e3f9bf9441f0bb09daf2755a2bacc7382402fda2bf7600c77178",
+    "manifest.json": "ea6afc38fed6503f78d86f4e21296b212574ccb4fac736c1cf40312e2529ea0d",
     "theme.css": "224eac0dda30218942bcd7fdd430018b586859713558fd46954c950fedafb104"
   },
   "checked_at": "2026-12-04T17:26:37.570175+00:00",
   "community": "Publication pending",
-  "acceptance_scope": "Local stylesheet and source tests. Existing dated desktop evidence is retained. No new physical mobile or e-ink check."
+  "acceptance_scope": "Local stylesheet and source tests. Existing dated desktop evidence is retained. No new physical mobile or e-ink check.",
+  "preview": {
+    "kind": "theme",
+    "id": "report-print",
+    "sha": "19eb2b1586ad6c232016e82ed705f0f51f83114f",
+    "ref": "19eb2b1586ad6c232016e82ed705f0f51f83114f",
+    "status": "Completed",
+    "observedAt": "2026-12-04T17:37:10.413Z",
+    "findings": [
+      "CSS multicolumn partial-support warning. Print layout remains dependent on the export engine, as documented. Local stylesheet tests passed."
+    ]
+  },
+  "github_release_url": "https://github.com/tutivsoft-com/obsidian-theme-report-print/releases/tag/3.6.2",
+  "public_tag": "3.6.2",
+  "public_candidate_commit": "19eb2b1586ad6c232016e82ed705f0f51f83114f",
+  "github_published_at": "2026-12-04T17:40:49Z",
+  "downloaded_asset_sha256": {
+    "manifest.json": "ea6afc38fed6503f78d86f4e21296b212574ccb4fac736c1cf40312e2529ea0d",
+    "theme.css": "224eac0dda30218942bcd7fdd430018b586859713558fd46954c950fedafb104"
+  },
+  "downloaded_assets_verified": true,
+  "state": "Verified Obsidian Community Current release",
+  "asset_verified_at": "2026-12-04T17:40:59.626244+00:00",
+  "public_listing": {
+    "url": "https://community.obsidian.md/themes/report-print",
+    "version": "3.6.2",
+    "observed_at": "2026-12-04T17:54:35.008Z",
+    "screenshot_loaded": true,
+    "screenshot_dimensions": [
+      512,
+      288
+    ],
+    "obsidian_handoff_link_present": true
+  },
+  "description_correction": {
+    "change": "Removed stale planning-only wording. Report Print also names the shipped print stylesheet.",
+    "public_readback_at": "2026-12-04T17:58:33.458Z"
+  },
+  "final_audit": {
+    "kind": "theme",
+    "id": "report-print",
+    "version": "3.6.2",
+    "sha": "19eb2b1586ad6c232016e82ed705f0f51f83114f",
+    "status": "Completed",
+    "currentVersion": "3.6.2",
+    "observedAt": "2026-12-04T17:48:11.047Z",
+    "findings": [
+      "CSS multicolumn partial support at the scanner baseline 1.11.4"
+    ]
+  },
+  "finding_dispositions": {
+    "CSS multicolumn partial support at the scanner baseline 1.11.4": "Print behavior depends on the export engine, as documented. The current stylesheet tests passed; the dated desktop/PDF checks remain historical."
+  },
+  "community_url": "https://community.obsidian.md/account/themes/report-print",
+  "community_publication_confirmed": true
 }
