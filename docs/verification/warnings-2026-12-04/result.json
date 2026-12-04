@@ -1,0 +1,12 @@
+{
+  "id": "report-print",
+  "name": "Report Print",
+  "version": "3.6.3",
+  "published_version": "3.6.2",
+  "published": false,
+  "tests": 4,
+  "command": "python -B -m unittest discover -s tests -v",
+  "warning_patterns": 0,
+  "result": "Passed",
+  "checked_at": "2026-12-04T18:21:45.178655+00:00"
+}

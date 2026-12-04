@@ -32,3 +32,7 @@ python -B -m unittest discover -s tests
 ```
 
 See the [original design plan](PLAN.md). [MIT license](LICENSE).
+
+## Next source version
+
+Source version 3.6.3. Warning fixes and smoke checks use the next source [manifest](next-release/manifest.json) and [stylesheet](next-release/theme.css). The root installation files remain at published version 3.6.2. This next version is not published.

@@ -7,6 +7,7 @@ import tinycss2
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SOURCE_ROOT = ROOT / "next-release"
 
 
 def build_matcher(rules, medium, matcher):
@@ -73,7 +74,7 @@ class ThemeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.css = tinycss2.parse_stylesheet(
-            (ROOT / "theme.css").read_text(encoding="utf-8"),
+            (SOURCE_ROOT / "theme.css").read_text(encoding="utf-8"),
             skip_comments=True,
             skip_whitespace=True,
         )
@@ -109,9 +110,9 @@ class ThemeTest(unittest.TestCase):
 
     def test_print_styles_keep_headings_with_text_and_wrap_code(self):
         styles = declarations_by_element(self.css, "theme-dark", "print")
-        self.assertEqual(styles["heading"]["break-after"], "avoid")
+        self.assertEqual(styles["heading"]["page-break-after"], "avoid")
         self.assertEqual(styles["headers"]["display"], "table-header-group")
-        self.assertEqual(styles["row"]["break-inside"], "avoid")
+        self.assertEqual(styles["row"]["page-break-inside"], "avoid")
         self.assertEqual(styles["code"]["white-space"], "pre-wrap")
         self.assertEqual(styles["code"]["overflow-wrap"], "anywhere")
 
