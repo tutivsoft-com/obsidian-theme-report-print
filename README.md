@@ -24,12 +24,14 @@ Find **Report Print** under **Settings > Appearance > Themes** or follow these s
 
 ## Run the stylesheet tests
 
-The tests use Python with `cssselect2` and `tinycss2`.
+The selector tests read the unpublished stylesheet in `next-release/`. They use Python with `cssselect2` and `tinycss2`.
 
 ```text
 python -m pip install cssselect2 tinycss2
 python -B -m unittest discover -s tests
 ```
+
+The [offline Chromium checks](docs/qa-2026-12-17/README.md) exercise both stylesheet versions in desktop and mobile layouts and verify generated PDF content.
 
 See the [original design plan](PLAN.md). [MIT license](LICENSE).
 
