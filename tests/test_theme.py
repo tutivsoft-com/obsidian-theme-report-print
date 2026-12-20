@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree
@@ -68,6 +69,36 @@ def declarations_by_element(css, theme_class, medium):
     return {
         element.id: values for element, values in resolved.items() if element.id is not None
     }
+
+
+class PackageTest(unittest.TestCase):
+    def test_theme_identity_and_versions(self):
+        for package in (ROOT, SOURCE_ROOT):
+            with self.subTest(package=package.name):
+                manifest = json.loads((package / "manifest.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["name"], "Report Print")
+                self.assertEqual(manifest["author"], "TutivSoft")
+                for key in ("version", "minAppVersion"):
+                    self.assertRegex(manifest[key], r"^[0-9]+\.[0-9]+\.[0-9]+\Z")
+
+    def test_stylesheets_are_self_contained(self):
+        for package in (ROOT, SOURCE_ROOT):
+            with self.subTest(package=package.name):
+                css = (package / "theme.css").read_text(encoding="utf-8")
+                tokens = tinycss2.parse_component_value_list(css, skip_comments=True)
+                while tokens:
+                    token = tokens.pop()
+                    if token.type == "at-keyword":
+                        self.assertNotEqual(token.lower_value, "import")
+                    if token.type == "url":
+                        self.assertTrue(token.value.startswith(("data:", "#")))
+                    elif token.type == "function" and token.lower_name == "url":
+                        url, = [t for t in token.arguments if t.type != "whitespace"]
+                        self.assertEqual(url.type, "string")
+                        self.assertTrue(url.value.startswith(("data:", "#")))
+                    else:
+                        tokens.extend(getattr(token, "content", ()))
+                        tokens.extend(getattr(token, "arguments", ()))
 
 
 class ThemeTest(unittest.TestCase):
